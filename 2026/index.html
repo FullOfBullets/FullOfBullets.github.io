@@ -236,7 +236,8 @@ async function card(k){const p=P[k],n=p.g.length,rs=new Set(p.g.flatMap(([,r])=>
  let y=T+242;aw.forEach(a=>{x.fillStyle='#fff';x.fillRect(M,y,W-2*M,70);tx(a,M+24,y+53,A(54),'#000');tx('награда',W-M-24,y+45,G(28),'#555','right');y+=84});
  y=rows;p.g.forEach(([s,r])=>{x.fillStyle='#444';x.fillRect(M,y,W-2*M,1);tx(s.t,M,y+37,G(29),'#fff');tx(r.replace('/',' / '),W-M,y+37,G(29),'#c4c4c4','right');y+=54});
  x.fillStyle='#444';x.fillRect(M,y,W-2*M,1);tx('ИТОГИ 2026',M,H-38,A(44),'#fff');tx('rtgroup.info/2026',W-M,H-40,G(30),'#fff','right');
- return new Promise((o,e)=>c.toBlob(b=>b?o(b):e(),'image/png'))}
+ const h=document.createElement('canvas');h.width=W/2;h.height=H/2;const v=h.getContext('2d');v.imageSmoothingQuality='high';v.drawImage(c,0,0,W/2,H/2);
+ return new Promise((o,e)=>h.toBlob(b=>b?o(b):e(),'image/png'))}
 const RL=Object.entries(R).sort((a,b)=>sum(b[1])-sum(a[1])),mx=sum(RL[0][1]);
 $('#bars').innerHTML=RL.map(([r,o])=>`<button class="rb" data-r="${r}"><span>${r}</span><b style="width:${sum(o)/mx*100}%">${sum(o)}</b></button>`).join('');
 function role(r){$$('.rb').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===r));
