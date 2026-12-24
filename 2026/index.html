@@ -188,7 +188,6 @@ thead th{font-size:16px!important}tbody th .pl{font-size:14px;padding:1px 6px}tb
 const D={"S":[{"t":"Out of Time","id":"out-of-time","q":[["Alpha",[["Valmar","Team Leader"],["GabeFrut","Rifleman"],["Gravekeeper","Rifleman"],["BlueDrake","Rifleman"],["Fortesque","Rifleman"]]],["Bravo",[["steyk","Team Leader"],["HADES","Rifleman"],["ReloadKey","Rifleman"],["Basil1k","Rifleman"],["SmiLeY","Rifleman"]]]]},{"t":"No Man's Land","id":"no-mans-land","q":[["Alpha",[["GabeFrut","Team Leader"],["BauntyFT","Combat Medic"],["Abrikos","Autorifleman"],["steyk","Marksman"],["Dzamzes","Rifleman"]]],["Bravo",[["SmiLeY","Team Leader"],["sausagemountain","Combat Medic"],["Georgiy","Autorifleman"],["Gravekeeper","Marksman"]]],["MVD",[["Valmar","Autorifleman"],["BlueDrake","Combat Medic"],["HADES","Rifleman"],["Basil1k","Marksman"]]]]},{"t":"Enter Sandman","id":"enter-sandman","q":[["3rd Infantry Division",[["Valmar","EOD"],["steyk","Machine Gunner"],["ReloadKey","Medic"],["HADES","Grenadier"]]],["4th Infantry Division",[["Tramvai","Team Leader"],["Basil1k","EOD"],["BlueDrake","Medic"]]],["Marine Corps",[["GabeFrut","Team Leader"],["Dzamzes","Machine Gunner"],["BauntyFT","Medic"],["Abrikos","EOD"]]]]},{"t":"Static Horizon","id":"static-horizon","q":[["Alpha",[["ReloadKey","Team Leader"],["sausagemountain","Medic"],["HADES","Machine Gunner"],["Fortesque","Rifleman"],["steyk","Rifleman"]]],["Bravo",[["GabeFrut","Team Leader"],["BlueDrake","Medic"],["Valmar","Machine Gunner"],["Basil1k","Sharpshooter"],["Abrikos","Rifleman"],["BauntyFT","Rifleman"]]]]},{"t":"Downward Spiral","id":"downward-spiral","q":[["Alpha",[["GabeFrut","Team Leader"],["BlueDrake","Medic"],["dcpsh","Grenadier"],["Valmar","Machine Gunner"],["Basil1k","EOD"],["Abrikos","Rifleman"]]],["Charlie",[["BauntyFT","Team Leader"],["ReloadKey","Team Leader/Machine Gunner"],["Gravekeeper","Medic"],["steyk","Grenadier"],["Georgiy","Machine Gunner"],["sausagemountain","EOD"],["Fortesque","Rifleman"]]]]},{"t":"Asphalt Jungle","id":"asphalt-jungle","q":[["Alpha",[["Abrikos","Team Leader"],["BauntyFT","Medic"],["steyk","Engineer"],["GabeFrut","UAV Operator"],["sausagemountain","AT"]]],["Bravo",[["Tramvai","Team Leader"],["BlueDrake","Medic"],["Basil1k","Engineer"],["ReloadKey","UAV Operator"],["Valmar","AT"]]]]},{"t":"Air Getaway: Zero","id":"air-getaway-zero","q":[["Overwatch",[["Abrikos","RAH-66 Pilot"],["Basil1k","RAH-66 Gunner/UH-80 Pilot"]]],["Ground Team",[["Valmar","Team Leader/Autorifleman"],["BlueDrake","Medic"],["Dzamzes","Marksman"],["BauntyFT","Engineer"],["steyk","Grenadier"],["GabeFrut","UAV Operator"],["sausagemountain","Rifleman"]]]]},{"t":"Graveyard of Empires: Twisted Tongues","id":"graveyard-of-empires-twisted-tongues","q":[["U.S. Army",[["Abrikos","Team Leader"],["Gravekeeper","Medic"],["SmiLeY","Engineer/EOD"],["Dzamzes","Marksman"],["steyk","Translator"]]],["Afghan Army",[["ReloadKey","Team Leader/Translator"],["BlueDrake","Marksman"],["lerma","Medic"],["BauntyFT","Grenadier"],["Valmar","Autorifleman"]]]]},{"t":"State of Entropy II","id":"state-of-entropy-ii","q":[["Alpha",[["ReloadKey","Team Leader"],["BlueDrake","Medic"],["Dzamzes","Autorifleman"],["SmiLeY","Rifleman"],["Eleventh","Rifleman"]]],["Bravo",[["Abrikos","Team Leader"],["BauntyFT","Medic"],["Valmar","Autorifleman"],["GabeFrut","UAV Operator"],["steyk","UAV Operator"],["Gravekeeper","Rifleman"]]]]}],"J":{"BlueDrake":"2020-04-21","steyk":"2023-07-23","Valmar":"2019-07-01","Abrikos":"2018-01-03","BauntyFT":"2024-03-02","GabeFrut":"2015-08-31","Basil1k":"2023-12-30","ReloadKey":"2014-09-19","Dzamzes":"2025-08-30","Gravekeeper":"2014-09-19","sausagemountain":"2023-12-30","HADES":"2024-03-18","SmiLeY":"2023-10-28","Fortesque":"2024-06-08","Tramvai":"2025-09-27","Georgiy":"2024-10-12","dcpsh":"2022-10-30","Eleventh":"2023-10-28","lerma":"2024-02-17"},"T":{"BlueDrake":136,"steyk":81,"Valmar":153,"Abrikos":160,"BauntyFT":59,"GabeFrut":100,"Basil1k":43,"ReloadKey":185,"Dzamzes":11,"Gravekeeper":163,"sausagemountain":51,"HADES":50,"SmiLeY":22,"Fortesque":10,"Tramvai":4,"Georgiy":18,"dcpsh":62,"Eleventh":9,"lerma":24},"A":[["Полевой хирург",["BlueDrake"]],["Мастер на все руки",["steyk"]],["Фронтовой оператор",["ReloadKey"]],["Возвращение года",["GabeFrut"]],["Неразлучные",["BlueDrake","Valmar"]],["Прирождённый лидер",["Tramvai"]]]},$=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
 document.documentElement.classList.add('js');
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,go=(e,b='start')=>e.scrollIntoView({behavior:calm?'auto':'smooth',block:b});
-const mark=h=>{try{history.replaceState(null,'','#'+h)}catch(e){}};
 const base=r=>/Medic/.test(r)?'Medic':/^(Autorifleman|Machine Gunner)$/.test(r)?'Machine Gunner / Autorifleman':/^(Marksman|Sharpshooter)$/.test(r)?'Marksman / Sharpshooter':/RAH-66|UH-80/.test(r)?'Pilot / Gunner':r;
 const P={},R={};
 D.S.forEach(s=>s.q.forEach(([sq,l])=>l.forEach(([k,r])=>{
@@ -198,14 +197,14 @@ D.S.forEach(s=>s.q.forEach(([sq,l])=>l.forEach(([k,r])=>{
 const sum=o=>Object.values(o).reduce((a,b)=>a+b,0);
 const plural=(n,a,b,c)=>n%10==1&&n%100!=11?a:n%10>1&&n%10<5&&(n%100<10||n%100>20)?b:c;
 let cur='',who='';
-function scen(id,move,save=true){cur=id;const i=D.S.findIndex(s=>s.id===id);
+function scen(id,move){cur=id;const i=D.S.findIndex(s=>s.id===id);
  $$('.sc').forEach(e=>e.classList.toggle('on',e.dataset.id===id));
  $$('.label button,.chips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===id));
  $$('.pin').forEach(c=>c.classList.toggle('on',c.dataset.s===id||(id==='downward-spiral'&&c.dataset.s==='enter-sandman')));
  $('#pos').textContent=`Сценарий ${i+1} из ${D.S.length}`;
  const c=$(`.chips [data-s="${id}"]`),w=c.parentNode;w.scrollLeft=c.offsetLeft-w.offsetLeft-(w.clientWidth-c.clientWidth)/2;
- if(save)mark(id);if(move)go($('#scen'),move)}
-function play(k,move,save=true){who=k;const p=P[k],n=p.g.length,roles=new Set(p.g.flatMap(([,r])=>r.split('/').map(x=>x.replace('Combat ',''))));
+ if(move)go($('#scen'),move)}
+function play(k,move){who=k;const p=P[k],n=p.g.length,roles=new Set(p.g.flatMap(([,r])=>r.split('/').map(x=>x.replace('Combat ',''))));
  $$('tbody tr').forEach(r=>{const on=r.dataset.k===k;r.classList.toggle('on',on);$('.pl',r).setAttribute('aria-pressed',on)});
  const top=Math.max(...Object.values(p.m)),mates=Object.keys(p.m).filter(o=>p.m[o]===top);
  const j=D.J[k].split('-').map(Number),mon='января февраля марта апреля мая июня июля августа сентября октября ноября декабря'.split(' ');
@@ -215,7 +214,7 @@ function play(k,move,save=true){who=k;const p=P[k],n=p.g.length,roles=new Set(p.
  ${top>1&&mates.length<4?`<p class="meta">Чаще всего в одном отряде: ${mates.join(', ')} (${top} ${plural(top,'раз','раза','раз')})</p>`:''}
  <ul class="mine">${p.g.map(([s,r])=>`<li><button class="go" data-s="${s.id}">${s.t}</button><span>${r.replace('/',' / ')}</span></li>`).join('')}</ul>
  <button class="bt" id="copy">Скопировать карточку</button><p class="meta">Можно отправить в #member покрасоваться</p>`;
- if(save)mark('player-'+k.toLowerCase());if(move)go($('#me'),innerWidth<1100?'start':'center')}
+ if(move)go($('#me'),innerWidth<1100?'start':'center')}
 async function card(k){const p=P[k],n=p.g.length,rs=new Set(p.g.flatMap(([,r])=>r.split('/').map(x=>x.replace('Combat ','')))).size,t=D.T[k],aw=D.A.filter(a=>a[1].includes(k)).map(a=>a[0].toUpperCase());
  const F="'Arial Narrow',Impact,sans-serif",A=s=>`900 ${s}px A,${F}`,G=s=>`500 ${s}px G,Arial,sans-serif`,logo=$('.logo');
  await Promise.all([document.fonts.load(A(40),'Aя1'),document.fonts.load(G(40),'Aя1'),logo.decode().catch(()=>{})]);
@@ -256,8 +255,10 @@ $('#scen').addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.k
 $('table').addEventListener('mouseover',e=>{const c=e.target.closest('[data-c],thead [data-s]'),id=c&&(c.dataset.c||c.dataset.s);$$('td[data-c]').forEach(x=>x.classList.toggle('hl',x.dataset.c===id))});
 $('table').addEventListener('mouseleave',()=>$$('.hl').forEach(x=>x.classList.remove('hl')));
 function route(){const h=decodeURIComponent(location.hash.slice(1)).toLowerCase(),k=Object.keys(P).find(x=>'player-'+x.toLowerCase()===h);
- if(k)play(k,1,false);else if(D.S.some(s=>s.id===h))scen(h,'start',false)}
-scen('out-of-time','',false);play('BlueDrake','',false);role('Rifleman');addEventListener('hashchange',route);
+ if(k)play(k,1);else if(D.S.some(s=>s.id===h))scen(h,'start');
+ // old shared links still open the right card, then the address goes back to /2026/
+ try{history.replaceState(null,'',location.pathname)}catch(e){}}
+scen('out-of-time','');play('BlueDrake','');role('Rifleman');addEventListener('hashchange',route);
 if(location.hash)(document.fonts?.ready||Promise.resolve()).then(route);
 }</script>
 </body>
