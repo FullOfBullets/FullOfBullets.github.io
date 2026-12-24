@@ -214,16 +214,38 @@ function play(k,move,save=true){who=k;const p=P[k],n=p.g.length,roles=new Set(p.
  ${D.A.filter(a=>a[1].includes(k)).map(a=>`<span class="aw">${a[0]}</span>`).join('')}
  ${top>1&&mates.length<4?`<p class="meta">Чаще всего в одном отряде: ${mates.join(', ')} (${top} ${plural(top,'раз','раза','раз')})</p>`:''}
  <ul class="mine">${p.g.map(([s,r])=>`<li><button class="go" data-s="${s.id}">${s.t}</button><span>${r.replace('/',' / ')}</span></li>`).join('')}</ul>
- <button class="bt" id="copy">Скопировать ссылку</button>`;
+ <button class="bt" id="copy">Скопировать карточку</button>`;
  if(save)mark('player-'+k.toLowerCase());if(move)go($('#me'),innerWidth<1100?'start':'center')}
+async function card(k){const p=P[k],n=p.g.length,rs=new Set(p.g.flatMap(([,r])=>r.split('/').map(x=>x.replace('Combat ','')))).size,t=D.T[k],aw=D.A.filter(a=>a[1].includes(k)).map(a=>a[0].toUpperCase());
+ const F="'Arial Narrow',Impact,sans-serif",A=s=>`900 ${s}px A,${F}`,G=s=>`500 ${s}px G,Arial,sans-serif`,logo=$('.logo');
+ await Promise.all([document.fonts.load(A(40),'Aя1'),document.fonts.load(G(40),'Aя1'),logo.decode().catch(()=>{})]);
+ const W=1080,M=64,T=640,rows=T+250+(aw.length?aw.length*84+8:0),H=rows+n*54+110,c=document.createElement('canvas');c.width=W;c.height=H;
+ const x=c.getContext('2d'),tx=(s,X,Y,f,col,al='left')=>{x.font=f;x.fillStyle=col;x.textAlign=al;x.fillText(s,X,Y)};
+ x.fillStyle='#fff';x.fillRect(0,0,W,H);
+ const hill=(d,lw,gap)=>{const q=new Path2D(d);x.save();x.fillStyle='#fff';x.fill(q);x.clip(q);x.strokeStyle='#000';x.lineWidth=lw;x.beginPath();for(let i=-200;i<W+200;i+=gap){x.moveTo(i+86,340);x.lineTo(i-14,690)}x.stroke();x.restore();x.strokeStyle='#fff';x.lineWidth=11;x.stroke(q)};
+ hill('M-20 440C130 360 260 350 400 420S640 500 790 420 990 370 1100 420V700H-20Z',1.8,10);
+ hill('M-20 520C150 440 300 470 450 505S720 440 850 460 1010 510 1100 480V700H-20Z',4.4,10);
+ hill('M-20 585C160 530 320 560 500 572S800 520 1100 560V700H-20Z',7.8,10);
+ const q=new Path2D('M-20 '+T+'C200 '+(T-32)+' 420 '+(T+4)+' 620 '+(T-6)+'S940 '+(T-34)+' 1100 '+(T-8)+'V'+(H+20)+'H-20Z');x.fillStyle='#000';x.fill(q);x.strokeStyle='#fff';x.lineWidth=11;x.stroke(q);x.fillRect(0,T+20,W,H);
+ let z=210;x.font=A(z);while(x.measureText(k).width>740)x.font=A(z-=4);
+ tx(k,M-4,218,A(z),'#000');
+ const j=D.J[k].split('-').map(Number),mon='января февраля марта апреля мая июня июля августа сентября октября ноября декабря'.split(' ');
+ tx('В RT Group с '+j[2]+' '+mon[j[1]-1]+' '+j[0],M,302,G(32),'#000');
+ x.drawImage(logo,W-M-176,M,176,176);
+ [[n,plural(n,'сценарий','сценария','сценариев')+' из 9',M],[rs,plural(rs,'роль','роли','ролей'),392],[t,plural(t,'сценарий','сценария','сценариев')+' с '+j[0]+' года',610]].forEach(([a,s,X])=>{tx(a,X-3,T+150,A(158),'#fff');tx(s,X,T+200,G(31),'#d0d0d0')});
+ let y=T+242;aw.forEach(a=>{x.fillStyle='#fff';x.fillRect(M,y,W-2*M,70);tx(a,M+24,y+53,A(54),'#000');tx('награда',W-M-24,y+45,G(28),'#555','right');y+=84});
+ y=rows;p.g.forEach(([s,r])=>{x.fillStyle='#444';x.fillRect(M,y,W-2*M,1);tx(s.t,M,y+37,G(29),'#fff');tx(r.replace('/',' / '),W-M,y+37,G(29),'#c4c4c4','right');y+=54});
+ x.fillStyle='#444';x.fillRect(M,y,W-2*M,1);tx('ИТОГИ 2026',M,H-38,A(44),'#fff');tx('rtgroup.info/2026',W-M,H-40,G(30),'#fff','right');
+ return new Promise((o,e)=>c.toBlob(b=>b?o(b):e(),'image/png'))}
 const RL=Object.entries(R).sort((a,b)=>sum(b[1])-sum(a[1])),mx=sum(RL[0][1]);
 $('#bars').innerHTML=RL.map(([r,o])=>`<button class="rb" data-r="${r}"><span>${r}</span><b style="width:${sum(o)/mx*100}%">${sum(o)}</b></button>`).join('');
 function role(r){$$('.rb').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===r));
  $('#who2').innerHTML=`<h3>${r}</h3><ul>${Object.entries(R[r]).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).map(([k,n])=>`<li><button class="pl" data-p="${k}">${k}</button><b>${n}</b></li>`).join('')}</ul>`}
 const step=d=>{const i=D.S.findIndex(s=>s.id===cur);scen(D.S[(i+d+D.S.length)%D.S.length].id)};
 document.addEventListener('click',e=>{const t=e.target,b=t.closest('[data-s],[data-p],[data-r],[data-o],[data-d],#copy');if(!b)return;const d=b.dataset;
- if(b.id==='copy'){const u=location.href.split('#')[0]+'#player-'+who.toLowerCase(),ok=()=>{b.textContent='Ссылка скопирована';setTimeout(()=>b.textContent='Скопировать ссылку',2000)};
-  const no=()=>{b.textContent='Ссылка в адресной строке'};try{navigator.clipboard.writeText(u).then(ok,no)}catch(x){no()}return}
+ if(b.id==='copy'){const say=t=>{b.textContent=t;setTimeout(()=>{if(b.isConnected)b.textContent='Скопировать карточку'},2500)},k=who,png=card(k);
+  const save=()=>png.then(x=>{const a=document.createElement('a');a.href=URL.createObjectURL(x);a.download='RT Group 2026 - '+k+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000);say('Карточка скачана')}).catch(()=>say('Не получилось, попробуйте ещё раз'));
+  try{navigator.clipboard.write([new ClipboardItem({'image/png':png})]).then(()=>say('Карточка скопирована'),save)}catch(x){save()}return}
  if(d.p)return play(d.p,b.closest('table')&&innerWidth>=1100?'':1);
  if(d.s)return scen(d.s,b.closest('.chips')?'':b.closest('.map')?'nearest':'start');
  if(d.r)return role(d.r);if(d.d)return step(+d.d);
