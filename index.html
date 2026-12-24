@@ -7,7 +7,7 @@
 <meta name="description" content="RT Group is an Arma 3 community, together since 2014.">
 <meta name="theme-color" content="#000000">
 <link rel="canonical" href="https://rtgroup.info/">
-<link rel="icon" type="image/png" href="logo.png">
+<link rel="icon" type="image/png" href="logo.png?v=2">
 <link rel="apple-touch-icon" href="logo.png">
 
 <!-- Preview shown when the link is shared in Discord, Steam and so on -->
@@ -77,16 +77,16 @@
   @media (min-width: 640px) {
     :root {
       --size: max(160px, min(480px, (100vw - 96px) / 2, 100svh - 48px));
-      /* Measured on logo.png (500 px): white panel 12-350, word GROUP 371-479.
+      /* Measured on logo.png (1024 px): white panel 24-715, word GROUP 760-980.
          Every button is as tall as GROUP. Three of them with small gaps fill the
          panel's height, and the gap before the fourth is the one inside the logo */
-      --gap: calc(var(--size) * .014);
-      --btn: calc(var(--size) * .216);
+      --gap: calc(var(--size) * 0.01514);
+      --btn: calc(var(--size) * 0.21484);
     }
-    body { grid-template-columns: auto auto; column-gap: calc(var(--size) * .0186); }   /* with the logo's own black frame this equals the gap above GROUP */
-    .links { flex-direction: column; gap: var(--gap); align-self: start; margin-top: calc(var(--size) * .024); }
+    body { grid-template-columns: auto auto; column-gap: calc(var(--size) * 0.01953); }   /* with the logo's own black frame this equals the gap above GROUP */
+    .links { flex-direction: column; gap: var(--gap); align-self: start; margin-top: calc(var(--size) * 0.02344); }
     .btn { width: var(--btn); height: var(--btn); }
-    .btn:nth-child(4) { margin-top: calc(var(--size) * .042 - var(--gap)); }
+    .btn:nth-child(4) { margin-top: calc(var(--size) * 0.04395 - var(--gap)); }
     .name {
       position: absolute;
       left: 100%;
@@ -111,7 +111,7 @@
 </style>
 </head>
 <body>
-  <h1><img class="logo" src="logo.png" width="500" height="500" alt="RT Group"></h1>
+  <h1><img class="logo" src="logo.png?v=2" width="1024" height="1024" alt="RT Group"></h1>
 
   <nav class="links" aria-label="RT Group">
     <a class="btn" href="https://discord.gg/AXF5j3An7n">
