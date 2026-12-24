@@ -214,7 +214,7 @@ function play(k,move,save=true){who=k;const p=P[k],n=p.g.length,roles=new Set(p.
  ${D.A.filter(a=>a[1].includes(k)).map(a=>`<span class="aw">${a[0]}</span>`).join('')}
  ${top>1&&mates.length<4?`<p class="meta">Чаще всего в одном отряде: ${mates.join(', ')} (${top} ${plural(top,'раз','раза','раз')})</p>`:''}
  <ul class="mine">${p.g.map(([s,r])=>`<li><button class="go" data-s="${s.id}">${s.t}</button><span>${r.replace('/',' / ')}</span></li>`).join('')}</ul>
- <button class="bt" id="copy">Скопировать карточку</button>`;
+ <button class="bt" id="copy">Скопировать карточку</button><p class="meta">Можно отправить в #member покрасоваться</p>`;
  if(save)mark('player-'+k.toLowerCase());if(move)go($('#me'),innerWidth<1100?'start':'center')}
 async function card(k){const p=P[k],n=p.g.length,rs=new Set(p.g.flatMap(([,r])=>r.split('/').map(x=>x.replace('Combat ','')))).size,t=D.T[k],aw=D.A.filter(a=>a[1].includes(k)).map(a=>a[0].toUpperCase());
  const F="'Arial Narrow',Impact,sans-serif",A=s=>`900 ${s}px A,${F}`,G=s=>`500 ${s}px G,Arial,sans-serif`,logo=$('.logo');
