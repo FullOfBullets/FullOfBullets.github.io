@@ -55,16 +55,29 @@
     border: 2px solid #fff;
     border-radius: 3px;
     background: #fff;
-    color: #000;   /* no colour transition: halfway through, icon and background would both be gray */
+    color: #000;
+    position: relative;
+    isolation: isolate;
   }
+  /* Hover inverts the whole button with one white layer, so the icon itself never changes colour.
+     Recolouring the SVG left it white on white in Firefox after pressing Back.
+     No transition: halfway through, icon and background would both be gray */
+  .btn:not(.locked) .icon::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 1px;
+    background: #fff;
+    mix-blend-mode: difference;
+    visibility: hidden;
+  }
+  .btn:not(.locked):hover .icon::after, .btn:not(.locked):focus-visible .icon::after { visibility: visible; }
   .icon svg { width: 54%; height: 54%; fill: currentColor; overflow: visible; }
   .icon .year { width: 70%; }
   .locked { cursor: not-allowed; }
-  .btn.locked .icon { position: relative; }
-  .btn.locked .icon, .btn.locked:hover .icon, .btn.locked:focus-visible .icon { position: relative; background: #fff; color: #a6a6a6; }
+  .btn.locked .icon { color: #a6a6a6; }
   .icon .lock { position: absolute; right: 7%; bottom: 7%; width: 21%; height: 21%; color: #000; }
   .name small { display: block; font-size: .8em; font-weight: 600; color: #a6a6a6; }
-  .btn:hover .icon, .btn:focus-visible .icon { background: #000; color: #fff; }
   .btn:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
   .name {
     display: block;
