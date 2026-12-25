@@ -52,9 +52,10 @@ select,input[type=search]{height:44px;border:1px solid #ffffff70;border-radius:4
 option{color:#111;background:#fff}
 ::placeholder{color:#cfcfcf;opacity:1}
 .sw{display:flex;align-items:center;height:44px}
-.sw input{appearance:none;margin:0;width:52px;height:28px;border:1px solid #ffffff70;border-radius:14px;background:#00000038;cursor:pointer;display:flex;align-items:center;padding:0 4px}
-.sw input::before{content:"";width:18px;height:18px;border-radius:50%;background:#cfcfcf}
-.sw input:checked{background:#fff;justify-content:flex-end}.sw input:checked::before{background:#000}
+.sw input{appearance:none;margin:0;width:52px;height:28px;border:1px solid #ffffff70;border-radius:14px;background:#00000038;cursor:pointer;display:flex;align-items:center;padding:0 4px;transition:background-color .2s}
+.sw input::before{content:"";width:18px;height:18px;border-radius:50%;background:#cfcfcf;transition:transform .2s,background-color .2s}
+.sw input:checked{background:#fff}.sw input:checked::before{background:#000;transform:translateX(24px)}
+@media(prefers-reduced-motion:reduce){.sw input,.sw input::before{transition:none}}
 @media(forced-colors:active){.sw input::before{background:ButtonText}.sw input:checked::before{background:Highlight}}
 .seg{display:flex}
 .seg label{display:block;position:relative}
@@ -63,7 +64,7 @@ option{color:#111;background:#fff}
 .seg label:first-child span{border-radius:4px 0 0 4px}.seg label:last-child span{border-radius:0 4px 4px 0;border-left:0}
 .seg input:checked+span{background:#fff;color:#000;font-weight:600}
 :focus-visible,.seg input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}
-.scroll{overflow-x:auto}
+.scroll{overflow-x:auto;overflow-y:hidden}
 table{border-collapse:collapse;width:100%}
 th,td{padding:6px 8px;text-align:left;font-weight:400;vertical-align:top}
 #chart{min-width:664px}
@@ -82,6 +83,7 @@ th,td{padding:6px 8px;text-align:left;font-weight:400;vertical-align:top}
 #chart td small{display:block;color:var(--soft);font-size:14px}
 #chart .k{font-weight:700;font-size:17px;border:2px solid var(--bg);width:6%;cursor:default}
 #chart .g th{padding:20px 0 5px;border-bottom:1px solid var(--line);line-height:1.25}
+#chart .mv{position:relative;z-index:1;background:var(--bg)}
 #chart .g b{font-size:21px;font-weight:700;margin-right:8px}
 #chart .g span{color:var(--soft);font-size:15px}
 .k1{background:var(--h1);color:#111}.k2{background:var(--h2);color:#111}.k3{background:var(--h3);color:#111}.k4{background:var(--h4);color:#111}.k5{background:var(--h5);color:#111}.k6{background:var(--h6);color:#fff}.k7{background:var(--h7);color:#fff}
@@ -266,7 +268,7 @@ const BIN=[[1,'1'],[2,'2'],[3,'3'],[5,'4–5'],[8,'6–8'],[13,'9–13'],[1e9,'1
 // Rounds that only ACE has (extra) go after the game's round number "at". r.ace is ACE's version of a round the game has.
 const weave=(a,b=[])=>a.flatMap((r,i)=>[r,...b.filter(x=>x.at==i).map(x=>({...x,extra:true}))]);
 D.rounds.forEach((r,i)=>r.ace=D.ace?.r[i]);
-const rows=weave(D.rounds,D.ace?.rounds).flatMap((r,i)=>r.guns.flatMap(g=>g.n.map(gun=>({r,i,g,gun,q:norm([...r.name,gun[0],gun[1],...an(gun).slice(0,2)].join(' '))}))));
+const rows=weave(D.rounds,D.ace?.rounds).flatMap((r,i)=>r.guns.flatMap(g=>g.n.map(gun=>({r,i,g,gun,q:norm([...r.name,gun[0],gun[1],...an(gun).slice(0,2)].join(' '))})))).map((x,id)=>({...x,id}));
 const S={dist:100,aim:'chest',uni:'2',sort:'dmg',dlc:'all',ace:!!D.ace,find:''};
 const one=x=>loc(x<10?x.toFixed(1):Math.round(x));
 
@@ -288,8 +290,8 @@ const draw=()=>{
  let last=-1;
  $('chart').tBodies[0].innerHTML=list.map(x=>{
   let h='';const rn=nm(x.r.name);
-  if(!flat&&x.i!=last){last=x.i;h=`<tr class="g"><th colspan="${3+n+m}"><div><b>${esc(rn)}</b> <span>${esc(t.grp(x.b))}${x.r.note?'. '+esc(nm(x.r.note).replace('{n}',x.b.pellets)):''}</span></div></th></tr>`}
-  return h+`<tr><td><div class="nm">${ic(x.gun)}<div>${esc(gn(x.gun))}${tags(x.gun[3])}${flat?`<small>${esc(rn+(x.b.pellets?t.pel:/dual/.test(x.r.name[0])?t.uw:''))}</small>`:''}</div></div></td><td>${Math.round(x.v)}</td><td>${loc(x.d.toFixed(1))}</td>${lv.map(l=>{const pr=base+l[1],s=shots(pr,x.d);return`<td class="k k${bin(s)}" data-t="${esc(t.tip(rn,S.dist,loc(x.d.toFixed(1)),pr,Math.min(100,Math.round(x.d/pr*100))))}">${s>99?'99+':s}</td>`}).join('')}${D.mats.map(a=>`<td>${one(x.p*a.p)}</td>`).join('')}</tr>`}).join('');
+  if(!flat&&x.i!=last){last=x.i;h=`<tr class="g" data-id="g${x.i}"><th colspan="${3+n+m}"><div><b>${esc(rn)}</b> <span>${esc(t.grp(x.b))}${x.r.note?'. '+esc(nm(x.r.note).replace('{n}',x.b.pellets)):''}</span></div></th></tr>`}
+  return h+`<tr data-id="${x.id}"><td><div class="nm">${ic(x.gun)}<div>${esc(gn(x.gun))}${tags(x.gun[3])}${flat?`<small>${esc(rn+(x.b.pellets?t.pel:/dual/.test(x.r.name[0])?t.uw:''))}</small>`:''}</div></div></td><td>${Math.round(x.v)}</td><td>${loc(x.d.toFixed(1))}</td>${lv.map(l=>{const pr=base+l[1],s=shots(pr,x.d);return`<td class="k k${bin(s)}" data-t="${esc(t.tip(rn,S.dist,loc(x.d.toFixed(1)),pr,Math.min(100,Math.round(x.d/pr*100))))}">${s>99?'99+':s}</td>`}).join('')}${D.mats.map(a=>`<td>${one(x.p*a.p)}</td>`).join('')}</tr>`}).join('');
  $('none').hidden=!!list.length;$('none').textContent=t.none+(S.dlc=='all'?'':t.hid);
 };
 const steel=D.mats.find(m=>m.n[0]=='Steel').p;
@@ -303,17 +305,30 @@ const speak=l=>{
  for(const e of document.querySelectorAll('[data-i]'))e.textContent=t[e.dataset.i=='lead'&&S.ace?'leadA':e.dataset.i];
  for(const a of $('lang').children)a.lang==l?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current');
  $('find').placeholder=t.ph;
- $('key').innerHTML=esc(t.stk)+BIN.map((b,i)=>`<span><i class="k${i+1}"></i>${b[1]}</span>`).join('')+`<span>${esc(t.glKey)}</span>${S.ace?`<span>${esc(t.aceN)}</span>`:''}`;
+ $('key').innerHTML=esc(t.stk)+BIN.map((b,i)=>`<span><i class="k${i+1}"></i>${b[1]}</span>`).join('')+`<span>${esc(t.glKey)}</span>${D.ace?`<span${S.ace?'':' style="visibility:hidden"'}>${esc(t.aceN)}</span>`:''}`;
  const lvl=l=>l=='Explosive Resistant'?t.glLong:l=='No Armor'?t.nolv:l;
  for(const k of['vests','helmets'])$(k).tBodies[0].innerHTML=D[k].map(g=>`<tr><td>${esc(lvl(g.l))}</td><td>${g.a}</td><td>${esc(names(g.n))}</td></tr>`).join('');
  launchers();draw();
 };
 const put=()=>{$('dist').value=S.dist;$('aim-'+S.aim).checked=true;$('uni').value=S.uni;$('sort').value=S.sort;$('dlc').value=S.dlc;$('ace').checked=S.ace;$('find').value=S.find};
 const load=o=>{if(!o)return;if(o.dist>=0&&o.dist<=1000)S.dist=+o.dist;if(LV[o.aim])S.aim=o.aim;for(const k of['uni','sort','dlc'])if([...$(k).options].some(q=>q.value==o[k]))S[k]=o[k];if(D.ace&&typeof o.ace=='boolean')S.ace=o.ace;if(typeof o.find=='string')S.find=o.find;put();speak(L)};
-const save=()=>{draw();try{const{find,...keep}=S;localStorage.setItem('a3ammo2',JSON.stringify(keep))}catch{}};
+const store=()=>{try{const{find,...keep}=S;localStorage.setItem('a3ammo2',JSON.stringify(keep))}catch{}};
+const save=()=>{draw();store()};
+// Redraws with fn, then slides the rows on screen from their old place to the new one and fades in the rest.
+const glide=fn=>{
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches)return fn();
+ const seen=()=>[...$('chart').tBodies[0].rows].map(e=>[e,e.getBoundingClientRect()]).filter(([,b])=>b.bottom>0&&b.top<innerHeight);
+ const old=new Map(seen().map(([e,b])=>[e.dataset.id,b.top]));
+ fn();
+ for(const[e,b]of seen()){
+  const y=old.get(e.dataset.id);
+  if(y==null)e.animate({opacity:[0,1]},{duration:220,delay:80,fill:'backwards',easing:'ease-out'});
+  else if(Math.abs(y-b.top)>.5)e.className+=' mv',e.animate({transform:[`translateY(${y-b.top}px)`,'none']},{duration:300,easing:'cubic-bezier(.2,0,0,1)'}).onfinish=()=>e.classList.remove('mv');
+ }
+};
 $('dist').addEventListener('input',e=>{S.dist=+e.target.value;save()});
 for(const k of['uni','sort','dlc'])$(k).addEventListener('change',e=>{S[k]=e.target.value;if(k=='dlc')launchers();save()});
-$('ace').addEventListener('change',e=>{S.ace=e.target.checked;speak(L);save()});
+$('ace').addEventListener('change',e=>{S.ace=e.target.checked;glide(()=>speak(L));store()});
 for(const k of['chest','head'])$('aim-'+k).addEventListener('change',()=>{S.aim=k;save()});
 $('find').addEventListener('input',e=>{S.find=e.target.value;save()});
 $('hills').innerHTML=[[930,120,1.5,8],[330,250,1.2,6],[1190,-10,.9,4]].map(([x,y,s,n])=>Array.from({length:n},(_,i)=>`<use href="#c" transform="translate(${x} ${y}) rotate(${i*4}) scale(${s*(1-i/n)})"/>`).join('')).join('');
