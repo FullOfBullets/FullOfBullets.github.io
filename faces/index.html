@@ -296,7 +296,7 @@ const link=n=>'#'+n;
 function show(i){cur=(i+FACES.length)%FACES.length;const n=FACES[cur],pic=$('#pic');
  // пока грузится большая картинка, видна маленькая
  pic.style.backgroundImage=`url(${small(n)})`;pic.removeAttribute('src');pic.src=big(n);
- $('#name').textContent=NAMES[n]?.[lang]??n;$('#lang').title=lang?'Имена на русском':'Имена на английском';$('#cls').textContent=n;$('#busy').textContent=`Это лицо уже занято: ${PLAYERS[n]}`;
+ $('#name').textContent=NAMES[n]?.[lang]??n;$('#lang').setAttribute('aria-label',lang?'Имена на русском':'Имена на английском');$('#cls').textContent=n;$('#busy').textContent=`Это лицо уже занято: ${PLAYERS[n]}`;
  $('#pos').textContent=`Лицо ${cur+1} из ${FACES.length}`;reset();
  for(const d of[1,-1])new Image().src=big(FACES[(cur+d+FACES.length)%FACES.length])}
 function open(i){show(i);if(!box.open){root.classList.toggle('lock',root.scrollHeight>innerHeight);box.showModal();box.scrollTop=0}}
