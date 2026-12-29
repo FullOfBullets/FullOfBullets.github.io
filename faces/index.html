@@ -65,6 +65,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .faces button::after{content:"";position:absolute;inset:0;border:4px solid #fff;opacity:0;transition:opacity .12s}
 @media(hover:hover){.faces button:hover::after{opacity:1}}
 .faces button:focus-visible{outline:0}.faces button:focus-visible::after{opacity:1;border-color:#ffd400}
+/* Имя игрока на занятом лице: плавно появляется при наведении, на сенсорных экранах видно всегда */
+.faces .has{container-type:inline-size;overflow:hidden}
+.who{position:absolute;inset:auto 0 0;padding:1.5em 4px .32em;font:900 max(14px,13cqw)/1 A,"Arial Narrow",Impact,sans-serif;color:#fff;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:linear-gradient(#0000,#000c 62%);pointer-events:none}
+@media(hover:hover){.who{opacity:0;transform:translateY(35%);transition:opacity .3s ease,transform .3s ease}
+.faces button:hover .who,.faces button:focus-visible .who{opacity:1;transform:none}}
 /* Открытое лицо */
 html.lock{overflow:hidden;scrollbar-gutter:stable}
 dialog{border:0;padding:0;background:#000;color:#d0d0d0;max-width:none;max-height:none;outline:0}
@@ -106,11 +111,11 @@ h2{font-size:clamp(44px,13vw,64px)}
 <dialog id="face" aria-labelledby="name">
 <div class="nav"><span id="pos"></span><div><button class="bt" id="prev" aria-label="Предыдущее лицо">←</button><button class="bt" id="next" aria-label="Следующее лицо" autofocus>→</button><button class="bt" id="shut" aria-label="Закрыть">✕</button></div></div>
 <img id="pic" alt="" width="640" height="640">
-<div class="info"><h2 id="name" aria-live="polite"></h2><button class="bt" id="copy">Скопировать название</button><p id="busy" hidden>Это лицо уже занято</p><span class="sr" id="said" role="status"></span></div>
+<div class="info"><h2 id="name" aria-live="polite"></h2><button class="bt" id="copy">Скопировать название</button><p id="busy" hidden></p><span class="sr" id="said" role="status"></span></div>
 </dialog>
 
 <script>{
-/* Списки лиц. Лицо заняли? Перенесите его строку из FREE в TAKEN.
+/* Списки лиц. Лицо заняли? Перенесите его строку из FREE в PLAYERS и допишите ник игрока.
    Картинки: img/НАЗВАНИЕ.webp (640×640) и img/small/НАЗВАНИЕ.webp (320×320) */
 // свободные
 const FREE=[
@@ -164,27 +169,28 @@ const FREE=[
 'WhiteHead_31',
 'WhiteHead_32'
 ];
-// занятые
-const TAKEN=[
-'AfricanHead_01',
-'AsianHead_A3_02',
-'GreekHead_A3_03',
-'GreekHead_A3_11',
-'LivonianHead_2',
-'LivonianHead_9',
-'RussianHead_1',
-'RussianHead_3',
-'TanoanHead_A3_09',
-'WhiteHead_01',
-'WhiteHead_10',
-'WhiteHead_11',
-'WhiteHead_13',
-'WhiteHead_17',
-'WhiteHead_20',
-'WhiteHead_21',
-'WhiteHead_25',
-'Barklem'
-];
+// занятые: лицо и ник игрока
+const PLAYERS={
+'AfricanHead_01':'Аято',
+'AsianHead_A3_02':'BlueDrake',
+'GreekHead_A3_03':'Georgiy',
+'GreekHead_A3_11':'Gravekeeper',
+'LivonianHead_2':'GabeFrut',
+'LivonianHead_9':'Eleventh',
+'RussianHead_1':'sausagemountain',
+'RussianHead_3':'HADES',
+'TanoanHead_A3_09':'Valmar',
+'WhiteHead_01':'ReloadKey',
+'WhiteHead_10':'RaZgiLdai',
+'WhiteHead_11':'Basil1k',
+'WhiteHead_13':'BauntyFT',
+'WhiteHead_17':'CupTeeZee',
+'WhiteHead_20':'Abrikos',
+'WhiteHead_21':'Voxtell',
+'WhiteHead_25':'dcpsh',
+'Barklem':'steyk'
+};
+const TAKEN=Object.keys(PLAYERS);
 const $=s=>document.querySelector(s),root=document.documentElement,box=$('#face'),list=$('#list');
 const big=n=>`img/${n}.webp`,small=n=>`img/small/${n}.webp`;
 let cur=0,pushed=false,timer;
@@ -195,14 +201,14 @@ function view(l){if(FACES===l)return;FACES=l;const busy=l===TAKEN,t=TEXT[busy?'t
  $('#title').textContent=t[0];$('#hint').textContent=t[1];$('#view').textContent=t[2];
  $('#copy').hidden=busy;$('#busy').hidden=!busy;
  list.style.setProperty('--c',2*Math.max(2,Math.ceil(Math.sqrt(l.length/2))));
- list.innerHTML=l.map((n,i)=>`<li><button data-n="${n}" aria-label="${n}"><img src="${small(n)}" alt="" width="320" height="320"${i>29?' loading="lazy"':''}></button></li>`).join('')}
+ list.innerHTML=l.map((n,i)=>`<li><button data-n="${n}"${busy?' class="has"':''} aria-label="${busy?n+', '+PLAYERS[n]:n}"><img src="${small(n)}" alt="" width="320" height="320"${i>29?' loading="lazy"':''}>${busy?`<span class="who">${PLAYERS[n]}</span>`:''}</button></li>`).join('')}
 $('#view').onclick=()=>view(FACES===FREE?TAKEN:FREE);
 const named=()=>decodeURIComponent(location.hash.slice(1)),here=()=>FACES.indexOf(named());
 const link=n=>'#'+n;
 function show(i){cur=(i+FACES.length)%FACES.length;const n=FACES[cur],pic=$('#pic');
  // пока грузится большая картинка, видна маленькая
  pic.style.backgroundImage=`url(${small(n)})`;pic.removeAttribute('src');pic.src=big(n);
- $('#name').innerHTML=n.replaceAll('_','_<wbr>');
+ $('#name').innerHTML=n.replaceAll('_','_<wbr>');$('#busy').textContent=`Это лицо уже занято: ${PLAYERS[n]}`;
  $('#pos').textContent=`Лицо ${cur+1} из ${FACES.length}`;reset();
  for(const d of[1,-1])new Image().src=big(FACES[(cur+d+FACES.length)%FACES.length])}
 function open(i){show(i);if(!box.open){root.classList.toggle('lock',root.scrollHeight>innerHeight);box.showModal();box.scrollTop=0}}
